@@ -1,0 +1,11 @@
+# The building blocks this app needs. Versions are pinned so it works the same everywhere.
+fastapi==0.165.0
+uvicorn==0.55.0
+langgraph==1.2.25
+google-genai==3.7.0
+pydantic==2.14.4
+python-dotenv==1.0.1
+
+# Only for running the tests
+pytest==9.2.0
+httpx==0.29.0

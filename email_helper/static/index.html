@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Email Helper</title>
+  <meta name="description" content="An AI assistant that sorts a business inbox, finds sales leads and drafts replies for a person to approve.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f5d50'/><path d='M7 11l9 6 9-6M7 10h18v13H7z' fill='none' stroke='white' stroke-width='2'/></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 7l9 6 9-6M3 6h18v13H3z"/></svg>
+      </div>
+      <div>
+        <h1>AI Email Helper</h1>
+        <p class="sub">Inbox of <span id="agency">Maple &amp; Pine Creative</span>, a fictional US agency</p>
+      </div>
+    </div>
+    <span id="mode" class="mode" title="Which brain is sorting the emails">Checking…</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p>Every morning an agency inbox fills up with new leads, client problems, invoices and spam.
+        This helper <strong>sorts each email</strong>, <strong>pulls out lead details</strong>,
+        <strong>blocks scams</strong> and <strong>drafts a reply</strong>. A person approves every reply: nothing is sent automatically.</p>
+      <div class="actions">
+        <button id="sortBtn" class="btn primary">Sort the inbox</button>
+        <button id="ownBtn" class="btn">Try your own email</button>
+        <button id="csvBtn" class="btn" disabled>Download leads (CSV)</button>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Inbox summary">
+      <div class="stat"><span id="statLeads" class="num">–</span><span class="label">New leads</span></div>
+      <div class="stat warn"><span id="statHuman" class="num">–</span><span class="label">Need a person</span></div>
+      <div class="stat"><span id="statDrafts" class="num">–</span><span class="label">Drafts ready</span></div>
+      <div class="stat muted"><span id="statSpam" class="num">–</span><span class="label">Spam &amp; scams blocked</span></div>
+    </section>
+
+    <section class="workspace">
+      <div class="inbox panel">
+        <div class="tabs" role="tablist" aria-label="Filter emails">
+          <button class="tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="tab" data-filter="sales_lead" role="tab" aria-selected="false">Leads</button>
+          <button class="tab" data-filter="human" role="tab" aria-selected="false">Needs a person</button>
+          <button class="tab" data-filter="spam" role="tab" aria-selected="false">Spam</button>
+        </div>
+        <ul id="list" class="list" aria-label="Emails"></ul>
+      </div>
+
+      <article id="detail" class="detail panel" aria-live="polite">
+        <div class="empty">
+          <p>Press <strong>Sort the inbox</strong>, then pick an email to see what the helper decided and the reply it wrote.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    All emails are fictional. Built with Python, FastAPI, LangGraph and Google Gemini.
+    <a href="https://github.com/ShiwamMishra-0599k/Email-management" target="_blank" rel="noopener">Source code</a>
+  </footer>
+
+  <dialog id="ownDialog">
+    <form id="ownForm" method="dialog">
+      <h2>Try your own email</h2>
+      <p class="hint">Paste any business email. Please don't paste real private emails: this is a public demo.</p>
+      <label>From <input name="sender" maxlength="200" placeholder="Jordan Lee &lt;jordan@example.com&gt;"></label>
+      <label>Subject <input name="subject" maxlength="200" placeholder="Quote for a new website?"></label>
+      <label>Email text <textarea name="body" rows="8" maxlength="6000" required placeholder="Hi, we're a bakery in Denver and need…"></textarea></label>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="ownCancel">Cancel</button>
+        <button type="submit" class="btn primary" value="run">Run the helper</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
