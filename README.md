@@ -1,4 +1,12 @@
-# AI Email Assistant (FastAPI + Gemini + ChromaDB)
+# AI Email Assistant
+
+## ⭐ Start here: [AI Email Helper demo](email_helper/)
+
+A web app that sorts a business inbox, finds sales leads, blocks scams and drafts replies for a person to approve. Built with LangGraph, Google Gemini and FastAPI, with a backup brain so it never breaks, and one-click hosting on Render. See [`email_helper/README.md`](email_helper/README.md).
+
+---
+
+## The original intern project (FastAPI + Gemini + ChromaDB)
 
 An AI email assistant that reads the latest emails from a Gmail inbox and runs four LLM tasks on each one: sentiment, summary, classification (urgency, intent, topic) and a draft reply. It stores every email in a ChromaDB vector store. When drafting a new reply, it retrieves the most similar past email and uses that email's reply as a tone and style example.
 
